@@ -18,6 +18,10 @@ const DEFS := {
 	"plastic": {"name": "بلاستيك", "color": Color(0.85, 0.20, 0.18), "metallic": 0.0, "roughness": 0.32, "pattern": "", "size": 1.0},
 	"glass": {"name": "زجاج", "color": Color(0.65, 0.82, 0.90, 0.28), "metallic": 0.1, "roughness": 0.04, "pattern": "", "size": 1.0},
 	"fabric": {"name": "قماش", "color": Color(0.30, 0.42, 0.58), "metallic": 0.0, "roughness": 1.0, "pattern": "weave", "size": 0.5},
+	"wood_floor": {"name": "أرضية خشبية", "color": Color(0.36, 0.25, 0.17), "metallic": 0.0, "roughness": 0.38, "pattern": "wood", "size": 1.4},
+	"metal_matte": {"name": "معدن مطفي", "color": Color(0.09, 0.09, 0.10), "metallic": 0.7, "roughness": 0.55, "pattern": "", "size": 1.0},
+	"screen": {"name": "شاشة", "color": Color(0.02, 0.03, 0.05), "metallic": 0.3, "roughness": 0.06, "pattern": "", "size": 1.0},
+	"leaf": {"name": "ورق نبات", "color": Color(0.16, 0.40, 0.18), "metallic": 0.0, "roughness": 0.7, "pattern": "", "size": 1.0},
 	"grass": {"name": "عشب", "color": Color(0.33, 0.48, 0.22), "metallic": 0.0, "roughness": 1.0, "pattern": "grain", "size": 3.0},
 }
 

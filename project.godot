@@ -6,13 +6,15 @@ config/name="BuildForge 3D"
 config/name_localized={
 "ar": "BuildForge 3D - محاكي البناء والمنزل"
 }
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/main_menu.tscn"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
 [autoload]
 
 MaterialLibrary="*res://scripts/core/MaterialLibrary.gd"
+Settings="*res://scripts/core/GameSettings.gd"
+Game="*res://scripts/core/Game.gd"
 
 [display]
 
@@ -34,7 +36,7 @@ pointing/emulate_touch_from_mouse=true
 
 rendering/root_node_layout_direction=2
 locale/include_text_server_data=true
-locale/test="ar"
+locale/fallback="ar"
 
 [rendering]
 

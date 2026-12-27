@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelData.gd" id="1_pdmpi"]
+
+[resource]
+script = ExtResource("1_pdmpi")
+id = "loft"
+title = "غرفة اللوفت"
+room = Vector2(6, 6.5)
+wall_height = 4.5
+wall_color = Color(0.36, 0.35, 0.36, 1)
+accent_color = Color(0.14, 0.15, 0.18, 1)
+floor_material = "wood_floor"
+loft_depth = 2.6
+stair_type = "wood_led"
+door_x = 4.9
+door_width = 0.9
+window_x = 0.6
+window_width = 1.1
+sockets = PackedVector2Array(3.9, 0.05)
+clear_zones = Array[Rect2]([Rect2(4.8, 5.4, 1.1, 1.1)])
+start = Array[Dictionary]([{
+"anchor": "",
+"id": "desk",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 0.35
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 180.0,
+"x": 3.2,
+"z": 1.1
+}, {
+"anchor": "",
+"id": "monitor",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 0.2
+}, {
+"anchor": "",
+"id": "keyboard",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 0.55
+}, {
+"anchor": "",
+"id": "pc",
+"level": 0,
+"rot": 0.0,
+"x": 4.2,
+"z": 0.3
+}, {
+"anchor": "",
+"id": "wardrobe",
+"level": 0,
+"rot": 270.0,
+"x": 5.7,
+"z": 1.2
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 0.0,
+"x": 3.6,
+"z": 4.9
+}, {
+"anchor": "",
+"id": "sofa",
+"level": 0,
+"rot": 0.0,
+"x": 3.6,
+"z": 4.15
+}, {
+"anchor": "",
+"id": "coffee_table",
+"level": 0,
+"rot": 0.0,
+"x": 3.6,
+"z": 5.2
+}, {
+"anchor": "",
+"id": "tv_unit",
+"level": 0,
+"rot": 180.0,
+"x": 3.6,
+"z": 6.29
+}, {
+"anchor": "",
+"id": "tv",
+"level": 0,
+"rot": 180.0,
+"x": 3.6,
+"z": 6.3
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 5.7,
+"z": 3.2
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 270.0,
+"x": 5.45,
+"z": 4.6
+}, {
+"anchor": "",
+"id": "bed",
+"level": 1,
+"rot": 0.0,
+"x": 3.6,
+"z": 1.075
+}, {
+"anchor": "",
+"id": "nightstand",
+"level": 1,
+"rot": 0.0,
+"x": 2.5,
+"z": 0.225
+}, {
+"anchor": "",
+"id": "lamp",
+"level": 1,
+"rot": 0.0,
+"x": 5.6,
+"z": 0.3
+}, {
+"anchor": "",
+"id": "shelf",
+"level": 1,
+"rot": 0.0,
+"x": 1.2,
+"z": 0.12
+}])
+targets = Array[Dictionary]([])

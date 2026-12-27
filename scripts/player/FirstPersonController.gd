@@ -3,19 +3,15 @@ extends CharacterBody3D
 ## منظور الشخص الأول: الحركة من عصا التحكم (أو WASD)، والنظر بسحب الشاشة،
 ## وصعود الدرج تلقائي بالمشي نحوه.
 
-signal level_changed(level: int)
-
 const SPEED := 2.6
 const GRAVITY := 9.8
 const LOOK_SENSITIVITY := 0.005
 const EYE_HEIGHT := 1.6
-const REACH := 2.2
 
 ## اتجاه العصا: x يمين/يسار ، y سالب للأمام
 var move_input := Vector2.ZERO
 var camera: Camera3D
 var active := false
-var current_level := 0
 
 
 func _init() -> void:
@@ -49,8 +45,9 @@ func set_active(enabled: bool) -> void:
 
 
 func look(delta_pixels: Vector2) -> void:
-	rotation.y -= delta_pixels.x * LOOK_SENSITIVITY
-	camera.rotation.x = clampf(camera.rotation.x - delta_pixels.y * LOOK_SENSITIVITY, -1.3, 1.3)
+	var k: float = LOOK_SENSITIVITY * Settings.get_value("sensitivity")
+	rotation.y -= delta_pixels.x * k
+	camera.rotation.x = clampf(camera.rotation.x - delta_pixels.y * k, -1.3, 1.3)
 
 
 func _physics_process(delta: float) -> void:
@@ -69,33 +66,3 @@ func _physics_process(delta: float) -> void:
 	velocity.z = direction.z * SPEED
 	velocity.y = 0.0 if is_on_floor() else velocity.y - GRAVITY * delta
 	move_and_slide()
-
-	var level := clampi(floori((global_position.y + 0.5) / BuildingSystem.LEVEL_HEIGHT), 0, 2)
-	if level != current_level:
-		current_level = level
-		level_changed.emit(level)
-
-
-## الباب الموجود أمام اللاعب، أو null
-func door_in_front() -> Door:
-	var from := camera.global_position
-	var forward := -camera.global_transform.basis.z
-	forward.y = 0.0
-	if forward.length() < 0.01:
-		return null
-	# شعاع أفقي على ارتفاع الصدر حتى لا يهم أين ينظر اللاعب للأعلى أو الأسفل
-	from.y = global_position.y + 1.1
-	var query := PhysicsRayQueryParameters3D.create(from, from + forward.normalized() * REACH)
-	query.exclude = [get_rid()]
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	if hit and hit.collider.has_meta("door"):
-		return hit.collider.get_meta("door")
-	return null
-
-
-func interact() -> bool:
-	var door := door_in_front()
-	if door == null:
-		return false
-	door.toggle()
-	return true

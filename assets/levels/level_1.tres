@@ -1,0 +1,191 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelData.gd" id="1_3lgqm"]
+
+[resource]
+script = ExtResource("1_3lgqm")
+id = "level_1"
+title = "غرفة القيمنق"
+room = Vector2(5.2, 4.6)
+wall_height = 2.8
+wall_color = Color(0.24, 0.25, 0.29, 1)
+accent_color = Color(0.14, 0.15, 0.18, 1)
+floor_material = "wood_floor"
+loft_depth = 0.0
+stair_type = ""
+door_x = 3.9
+door_width = 0.9
+window_x = 0.7
+window_width = 1.1
+sockets = PackedVector2Array(3.4, 0.05, 0.05, 1.6)
+clear_zones = Array[Rect2]([Rect2(3.8, 3.6, 1.1, 1), Rect2(3.9, 2.6, 0.9, 1)])
+start = Array[Dictionary]([{
+"anchor": "",
+"id": "bed",
+"level": 0,
+"rot": 0.0,
+"x": 2.4,
+"z": 3.2
+}, {
+"anchor": "",
+"id": "nightstand",
+"level": 0,
+"rot": 0.0,
+"x": 4.6,
+"z": 2.3
+}, {
+"anchor": "",
+"id": "desk",
+"level": 0,
+"rot": 90.0,
+"x": 1.2,
+"z": 1.4
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 45.0,
+"x": 3.6,
+"z": 1.5
+}, {
+"anchor": "",
+"id": "monitor",
+"level": 0,
+"rot": 180.0,
+"x": 0.6,
+"z": 4.1
+}, {
+"anchor": "",
+"id": "keyboard",
+"level": 0,
+"rot": 90.0,
+"x": 3.6,
+"z": 3.2
+}, {
+"anchor": "",
+"id": "pc",
+"level": 0,
+"rot": 180.0,
+"x": 0.4,
+"z": 3.0
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 1.3
+}, {
+"anchor": "",
+"id": "wardrobe",
+"level": 0,
+"rot": 270.0,
+"x": 4.9,
+"z": 1.2
+}, {
+"anchor": "",
+"id": "lamp",
+"level": 0,
+"rot": 0.0,
+"x": 4.6,
+"z": 4.2
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 3.55,
+"z": 4.25
+}, {
+"anchor": "",
+"id": "shelf",
+"level": 0,
+"rot": 0.0,
+"x": 4.45,
+"z": 0.12
+}])
+targets = Array[Dictionary]([{
+"anchor": "wall",
+"id": "bed",
+"level": 0,
+"rot": 90.0,
+"x": 1.075,
+"z": 2.95
+}, {
+"anchor": "wall",
+"id": "nightstand",
+"level": 0,
+"rot": 90.0,
+"x": 0.225,
+"z": 1.85
+}, {
+"anchor": "socket",
+"id": "desk",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 0.35
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 180.0,
+"x": 2.6,
+"z": 1.1
+}, {
+"anchor": "",
+"id": "monitor",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 0.2
+}, {
+"anchor": "",
+"id": "keyboard",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 0.55
+}, {
+"anchor": "socket",
+"id": "pc",
+"level": 0,
+"rot": 0.0,
+"x": 3.6,
+"z": 0.3
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 90.0,
+"x": 2.95,
+"z": 2.5
+}, {
+"anchor": "wall",
+"id": "wardrobe",
+"level": 0,
+"rot": 270.0,
+"x": 4.9,
+"z": 1.2
+}, {
+"anchor": "wall",
+"id": "lamp",
+"level": 0,
+"rot": 0.0,
+"x": 0.2,
+"z": 0.2
+}, {
+"anchor": "window",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 1.25,
+"z": 0.25
+}, {
+"anchor": "wall",
+"id": "shelf",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 0.12
+}])

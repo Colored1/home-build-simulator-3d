@@ -1,59 +1,25 @@
 # BuildForge 3D — محاكي البناء والمنزل
 
-محاكي تعليمي ثلاثي الأبعاد لبناء المنازل، يعمل على الهاتف بدون إنترنت. مبني بـ Godot 4.4 و GDScript.
+لعبة مراحل لترتيب وتصميم الغرف الحديثة، تعمل على الهاتف بدون إنترنت. Godot 4.4 و GDScript.
 
-## هيكل المشروع
+## الموجود الآن
+- قائمة بداية: متابعة، المراحل، معرض القوالب، الإعدادات (عربي وإنجليزي).
+- المرحلة 1: غرفة قيمنق، بتقييم ونجوم وتلميح.
+- قالبان للتعديل الحر: غرفة القيمنق وغرفة اللوفت.
+- 4 أنواع درج: خشبي مضيء، معدني، حلزوني، مع تخزين.
+- 17 قطعة أثاث، وثلاثة منظورات: حر وعلوي وشخص أول.
 
-```
-project.godot              إعدادات المشروع (العربية RTL + محرك الهاتف)
-export_presets.cfg         إعدادات تصدير أندرويد
-icon.svg                   أيقونة مؤقتة
-assets/fonts/              خط Cairo العربي (رخصة OFL)
-scenes/main.tscn           المشهد الرئيسي
-scripts/
-  Main.gd                  يربط الأنظمة + شريط أدوات للتجربة
-  core/MaterialLibrary.gd  مكتبة الخامات الواقعية (Autoload)
-  building/BuildingSystem.gd  البناء متعدد الأدوار + الحفظ JSON
-  building/Door.gd         فتح وإغلاق الباب
-  player/FirstPersonController.gd  منظور الشخص الأول
-  camera/OrbitCamera.gd    كاميرا المهندس
-  ui/TouchControls.gd      عصا التحكم وسحب النظر
-tests/run_tests.gd         اختبارات آلية
-.github/workflows/         بناء APK تلقائياً
-```
+## الحصول على APK
+افتح تبويب **Actions** ← آخر تشغيل ناجح ← نزّل **BuildForge3D-apk** ← فك الضغط وثبّت.
 
-## إعداد مشروع Godot 4 للعربية والهاتف (مضبوط مسبقاً هنا)
+## التقييم
+لكل قطعة: الموضع 60%، الاتجاه 25%، القرب من الجدار أو الفيش أو النافذة 15%.
+كل قطعة تسد الباب أو الممر تخصم 10%. 50% اجتياز، 80% نجمتان، 95% ثلاث نجوم.
 
-| الإعداد في Project Settings | القيمة | السبب |
-|---|---|---|
-| Internationalization > Rendering > Root Node Layout Direction | Right-to-Left | ترتيب الواجهة من اليمين |
-| Internationalization > Locale > Include Text Server Data | مفعّل | بيانات BiDi داخل التطبيق |
-| GUI > Theme > Custom Font | Cairo.ttf | حروف عربية متصلة على كل الأجهزة |
-| Rendering > Renderer > Rendering Method | mobile | أداء الهاتف |
-| Rendering > Textures > Import ETC2 ASTC | مفعّل | مطلوب لأندرويد |
-| Display > Window > Stretch Mode / Aspect | canvas_items / expand | يناسب كل الشاشات |
-| Display > Window > Handheld > Orientation | Sensor Landscape | وضع أفقي |
-
-## الحصول على ملف APK
-
-1. افتح تبويب **Actions** في المستودع.
-2. اضغط على آخر تشغيل ناجح (علامة خضراء).
-3. من أسفل الصفحة نزّل **BuildForge3D-apk**، ثم فك الضغط وثبّت الملف.
-
-## طريقة اللعب
-
-- **البناء:** اختر أداة من الأسفل ثم المس الأرض. إصبع للدوران، إصبعان للتكبير والتحريك.
-- **الأدوار:** زر اسم الدور في الأعلى ينقلك بين الأرضي والثاني والسطح.
-- **التجول:** زر «تجوّل بالداخل»، ثم العصا للمشي والسحب للنظر. امشِ نحو الدرج لتصعد.
-- **على الحاسوب:** WASD للمشي.
-
-## الاختبار
-
+## للمطورين
 ```
 godot --headless --import
 godot --headless --script res://tests/run_tests.gd
+godot --headless --script res://tools/make_resources.gd   # يعيد توليد .tres
 ```
-
-## المرحلة القادمة
-
-واجهة المستخدم الكاملة، كتالوج الأثاث، القوالب الجاهزة، الإضاءات ليلاً ونهاراً، وصورة المنزل للمشاركة.
+الهيكل والخطة في [docs/PLAN.md](docs/PLAN.md)، وإضافة المجسمات في [assets/models](assets/models/README.md).

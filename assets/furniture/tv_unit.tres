@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_y57vj"]
+
+[resource]
+script = ExtResource("1_y57vj")
+id = "tv_unit"
+display_name = "طاولة تلفاز"
+size = Vector3(1.6, 0.45, 0.42)
+mount = "floor"
+mount_height = 0.0
+surface_height = 0.45
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.21)
+led_points = PackedVector3Array(0, 0.12, 0.3)
+model_path = "res://assets/models/tv_unit.glb"
