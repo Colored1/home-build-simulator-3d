@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_o1x6p"]
+
+[resource]
+script = ExtResource("1_o1x6p")
+id = "desk"
+display_name = "مكتب"
+size = Vector3(1.76, 0.75, 0.6)
+mount = "floor"
+mount_height = 0.0
+surface_height = 0.75
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.3)
+led_points = PackedVector3Array()
+model_path = "res://assets/models/desk.glb"

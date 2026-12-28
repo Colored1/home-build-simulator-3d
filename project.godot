@@ -1,0 +1,46 @@
+config_version=5
+
+[application]
+
+config/name="BuildForge 3D"
+config/name_localized={
+"ar": "BuildForge 3D - محاكي البناء والمنزل"
+}
+run/main_scene="res://scenes/main_menu.tscn"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://icon.svg"
+
+[autoload]
+
+MaterialLibrary="*res://scripts/core/MaterialLibrary.gd"
+Settings="*res://scripts/core/GameSettings.gd"
+Game="*res://scripts/core/Game.gd"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom_font="res://assets/fonts/Cairo.ttf"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[internationalization]
+
+rendering/root_node_layout_direction=2
+locale/include_text_server_data=true
+locale/fallback="ar"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=2048

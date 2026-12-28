@@ -1,0 +1,188 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelData.gd" id="1_1t4n4"]
+
+[resource]
+script = ExtResource("1_1t4n4")
+id = "level_2"
+title = "غرفة النوم الهادئة"
+room = Vector2(4.2, 3.8)
+wall_height = 2.8
+wall_color = Color(0.66, 0.62, 0.55, 1)
+accent_color = Color(0.14, 0.15, 0.18, 1)
+floor_material = "wood_floor"
+style = "light"
+window_sill = 0.8
+window_top = 2.3
+curtains = false
+wall_sockets = false
+warm = true
+slats = Rect2(0, 0, 0, 0)
+cam_yaw = 0.45
+cam_pitch = 0.34
+cam_distance = 5.3
+cam_target = Vector3(1.8, 0.8, 1.6)
+loft_depth = 0.0
+stair_type = ""
+door_x = 3.2
+door_width = 0.9
+window_x = 1.6
+window_width = 1.4
+sockets = PackedVector2Array()
+clear_zones = Array[Rect2]([Rect2(3.2, 3.25, 0.9, 0.55)])
+start = Array[Dictionary]([{
+"anchor": "",
+"id": "double_bed",
+"level": 0,
+"rot": 0.0,
+"x": 3.1,
+"z": 1.6
+}, {
+"anchor": "",
+"id": "nightstand",
+"level": 0,
+"rot": 0.0,
+"x": 0.3,
+"z": 0.3
+}, {
+"anchor": "",
+"id": "nightstand",
+"level": 0,
+"rot": 180.0,
+"x": 1.0,
+"z": 3.5
+}, {
+"anchor": "",
+"id": "table_lamp",
+"level": 0,
+"rot": 0.0,
+"x": 1.6,
+"z": 2.2
+}, {
+"anchor": "",
+"id": "table_lamp",
+"level": 0,
+"rot": 0.0,
+"x": 1.2,
+"z": 1.2
+}, {
+"anchor": "",
+"id": "curtain",
+"level": 0,
+"rot": 90.0,
+"x": 0.06,
+"z": 1.5
+}, {
+"anchor": "",
+"id": "curtain",
+"level": 0,
+"rot": 270.0,
+"x": 4.14,
+"z": 3.0
+}, {
+"anchor": "",
+"id": "rug_big",
+"level": 0,
+"rot": 0.0,
+"x": 1.3,
+"z": 1.6
+}, {
+"anchor": "",
+"id": "wall_art",
+"level": 0,
+"rot": 180.0,
+"x": 2.4,
+"z": 3.78
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 90.0,
+"x": 1.1,
+"z": 2.4
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 3.4
+}])
+targets = Array[Dictionary]([{
+"anchor": "wall",
+"id": "double_bed",
+"level": 0,
+"rot": 90.0,
+"x": 1.08,
+"z": 1.9
+}, {
+"anchor": "wall",
+"id": "nightstand",
+"level": 0,
+"rot": 90.0,
+"x": 0.23,
+"z": 0.75
+}, {
+"anchor": "wall",
+"id": "nightstand",
+"level": 0,
+"rot": 90.0,
+"x": 0.23,
+"z": 3.05
+}, {
+"anchor": "",
+"id": "table_lamp",
+"level": 0,
+"rot": 90.0,
+"x": 0.23,
+"z": 0.75
+}, {
+"anchor": "",
+"id": "table_lamp",
+"level": 0,
+"rot": 90.0,
+"x": 0.23,
+"z": 3.05
+}, {
+"anchor": "window",
+"id": "curtain",
+"level": 0,
+"rot": 0.0,
+"x": 1.45,
+"z": 0.06
+}, {
+"anchor": "window",
+"id": "curtain",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 0.06
+}, {
+"anchor": "",
+"id": "rug_big",
+"level": 0,
+"rot": 90.0,
+"x": 1.95,
+"z": 1.9
+}, {
+"anchor": "wall",
+"id": "wall_art",
+"level": 0,
+"rot": 90.0,
+"x": 0.02,
+"z": 1.9
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 270.0,
+"x": 3.6,
+"z": 1.35
+}, {
+"anchor": "wall",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 3.9,
+"z": 0.35
+}])

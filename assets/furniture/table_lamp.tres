@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_tqot6"]
+
+[resource]
+script = ExtResource("1_tqot6")
+id = "table_lamp"
+display_name = "أباجورة"
+size = Vector3(0.24, 0.42, 0.24)
+mount = "surface"
+mount_height = 0.0
+surface_height = 0.0
+symmetry = 0.0
+snap_points = PackedVector3Array(0, 0, -0.12)
+led_points = PackedVector3Array(0, 0.34, 0)
+model_path = "res://assets/models/table_lamp.glb"

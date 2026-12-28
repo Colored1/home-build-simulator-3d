@@ -1,0 +1,230 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelData.gd" id="1_3lgqm"]
+
+[resource]
+script = ExtResource("1_3lgqm")
+id = "level_1"
+title = "غرفة المكتب المودرن"
+room = Vector2(2.65, 3.5)
+wall_height = 2.7
+wall_color = Color(0.72, 0.69, 0.64, 1)
+accent_color = Color(0.14, 0.15, 0.18, 1)
+floor_material = "tile_cream"
+style = "light"
+window_sill = 0.72
+window_top = 2.32
+curtains = true
+wall_sockets = true
+warm = false
+slats = Rect2(0, 0, 0, 0)
+cam_yaw = 0.27
+cam_pitch = 0.19
+cam_distance = 3.55
+cam_target = Vector3(1.05, 1.15, 1.35)
+loft_depth = 0.0
+stair_type = ""
+door_x = 1.7
+door_width = 0.85
+window_x = 0.95
+window_width = 1.2
+sockets = PackedVector2Array()
+clear_zones = Array[Rect2]([Rect2(1.7, 2.95, 0.85, 0.55)])
+start = Array[Dictionary]([{
+"anchor": "",
+"id": "bed",
+"level": 0,
+"rot": 90.0,
+"x": 1.11,
+"z": 0.56
+}, {
+"anchor": "",
+"id": "desk",
+"level": 0,
+"rot": 90.0,
+"x": 0.3,
+"z": 2.02
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 135.0,
+"x": 1.75,
+"z": 2.7
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 0.0,
+"x": 1.8,
+"z": 1.75
+}, {
+"anchor": "",
+"id": "shelf",
+"level": 0,
+"rot": 270.0,
+"x": 2.525,
+"z": 2.3
+}, {
+"anchor": "",
+"id": "shelf_decor",
+"level": 0,
+"rot": 270.0,
+"x": 2.525,
+"z": 0.9
+}, {
+"anchor": "",
+"id": "pegboard",
+"level": 0,
+"rot": 90.0,
+"x": 0.03,
+"z": 1.82
+}, {
+"anchor": "",
+"id": "wall_art",
+"level": 0,
+"rot": 270.0,
+"x": 2.63,
+"z": 2.9
+}, {
+"anchor": "",
+"id": "desk_lamp",
+"level": 0,
+"rot": 180.0,
+"x": 1.4,
+"z": 1.5
+}, {
+"anchor": "",
+"id": "laptop",
+"level": 0,
+"rot": 0.0,
+"x": 1.9,
+"z": 2.2
+}, {
+"anchor": "",
+"id": "pot_small",
+"level": 0,
+"rot": 0.0,
+"x": 1.0,
+"z": 3.2
+}, {
+"anchor": "",
+"id": "pencil_cup",
+"level": 0,
+"rot": 0.0,
+"x": 0.8,
+"z": 3.1
+}, {
+"anchor": "",
+"id": "books",
+"level": 0,
+"rot": 0.0,
+"x": 2.3,
+"z": 1.45
+}, {
+"anchor": "",
+"id": "hanging_plant",
+"level": 0,
+"rot": 0.0,
+"x": 0.2,
+"z": 3.3
+}])
+targets = Array[Dictionary]([{
+"anchor": "wall",
+"id": "bed",
+"level": 0,
+"rot": 90.0,
+"x": 1.11,
+"z": 0.56
+}, {
+"anchor": "wall",
+"id": "desk",
+"level": 0,
+"rot": 90.0,
+"x": 0.3,
+"z": 2.02
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 292.0,
+"x": 0.82,
+"z": 2.08
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 100.0,
+"x": 1.55,
+"z": 2.2
+}, {
+"anchor": "wall",
+"id": "shelf",
+"level": 0,
+"rot": 90.0,
+"x": 0.125,
+"z": 1.95
+}, {
+"anchor": "wall",
+"id": "shelf_decor",
+"level": 0,
+"rot": 90.0,
+"x": 0.125,
+"z": 1.95
+}, {
+"anchor": "wall",
+"id": "pegboard",
+"level": 0,
+"rot": 90.0,
+"x": 0.03,
+"z": 1.82
+}, {
+"anchor": "wall",
+"id": "wall_art",
+"level": 0,
+"rot": 90.0,
+"x": 0.02,
+"z": 0.78
+}, {
+"anchor": "",
+"id": "desk_lamp",
+"level": 0,
+"rot": 0.0,
+"x": 0.2,
+"z": 2.55
+}, {
+"anchor": "",
+"id": "laptop",
+"level": 0,
+"rot": 82.0,
+"x": 0.36,
+"z": 2.08
+}, {
+"anchor": "",
+"id": "pot_small",
+"level": 0,
+"rot": 0.0,
+"x": 0.19,
+"z": 1.82
+}, {
+"anchor": "",
+"id": "pencil_cup",
+"level": 0,
+"rot": 0.0,
+"x": 0.2,
+"z": 1.64
+}, {
+"anchor": "",
+"id": "books",
+"level": 0,
+"rot": 90.0,
+"x": 0.22,
+"z": 1.32
+}, {
+"anchor": "window",
+"id": "hanging_plant",
+"level": 0,
+"rot": 0.0,
+"x": 2.42,
+"z": 0.18
+}])
