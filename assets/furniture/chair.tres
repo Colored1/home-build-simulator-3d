@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_l25e0")
 id = "chair"
-display_name = "كرسي قيمنق"
-size = Vector3(0.66, 1.28, 0.66)
+display_name = "كرسي"
+size = Vector3(0.5, 0.85, 0.52)
 mount = "floor"
 mount_height = 0.0
 surface_height = 0.0
 symmetry = 360.0
-snap_points = PackedVector3Array(0, 0, -0.33)
+snap_points = PackedVector3Array(0, 0, -0.26)
 led_points = PackedVector3Array()
 model_path = "res://assets/models/chair.glb"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_644jq"]
+
+[resource]
+script = ExtResource("1_644jq")
+id = "desk_lamp"
+display_name = "مصباح مكتب"
+size = Vector3(0.2, 0.45, 0.2)
+mount = "surface"
+mount_height = 0.0
+surface_height = 0.0
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.1)
+led_points = PackedVector3Array(0.2, 0.28, 0)
+model_path = "res://assets/models/desk_lamp.glb"

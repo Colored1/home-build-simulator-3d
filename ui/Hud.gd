@@ -52,12 +52,20 @@ func setup(title: String, scored: bool, loft: bool) -> void:
 	if scored:
 		level_buttons = [_emit_button(bottom, "تلميح", "hint"), _emit_button(bottom, "تقييم", "score"),
 			_emit_button(bottom, "إعادة المرحلة", "restart", 150)]
+	# خلفية داكنة خلف عنوان المرحلة والنسبة لتبقى مقروءة فوق الغرف الفاتحة
+	for l in [name_label, score_label]:
+		var back := StyleBoxFlat.new()
+		back.bg_color = Color(0.05, 0.06, 0.09, 0.72)
+		back.set_corner_radius_all(10)
+		l.add_theme_stylebox_override("normal", back)
 	toolbar = [top, bottom]
 
 	message = UiKit.label(self, "", 19)
 	message.set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
 	message.offset_top = 84
 	message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	message.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.95))
+	message.add_theme_constant_override("outline_size", 8)
 
 
 func set_walking(walking: bool) -> void:

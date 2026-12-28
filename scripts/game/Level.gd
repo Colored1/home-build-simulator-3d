@@ -1,7 +1,7 @@
 extends Node3D
 ## متحكم المرحلة: تحميل القالب، سحب القطع وتدويرها وحذفها وإضافتها، التلميح، التقييم، والمنظورات
 
-const LED_COLORS := [Color(1.0, 0.46, 0.12), Color(1.0, 0.82, 0.55), Color(0.2, 0.45, 1.0), Color(0.7, 0.22, 1.0), Color(0, 0, 0)]
+const LED_COLORS := [Color(1.0, 0.66, 0.34), Color(1.0, 0.45, 0.10), Color(0.2, 0.45, 1.0), Color(0.7, 0.22, 1.0), Color(0, 0, 0)]
 const VIEWS := ["منظور حر", "منظور علوي", "شخص أول"]
 const WALL_SNAP := 0.18
 const TAP_SLOP := 12.0
@@ -38,10 +38,9 @@ func _ready() -> void:
 	stair_type = saved.get("stair", data.stair_type)
 	led_index = int(saved.get("led", 0))
 	Mesh3.set_led_color(LED_COLORS[led_index])
-	_env = Stage.create(self)
+	_env = Stage.create(self, data.style)
 	rig = CameraRig.new()
-	rig.target = Vector3(data.room.x / 2, 0.5 if data.loft_depth == 0 else 1.6, data.room.y / 2)
-	rig.distance = maxf(data.room.x, data.room.y) * (1.7 if data.loft_depth == 0 else 1.95)
+	rig.setup(data)
 	add_child(rig)
 	_build_room()
 
@@ -152,11 +151,22 @@ func is_valid(item: FurnitureItem) -> bool:
 	if data.loft_depth > 0 and item.level == 0 and item.data.mount != "wall" \
 			and rect.grow(-0.03).intersects(StairBuilder.footprint(stair_type, data.loft_depth)):
 		return false
-	var box := item.bounds().grow(-0.025)
+	var box := _core(item.bounds())
 	for other in items:
-		if other != item and other.data.mount != "rug" and box.intersects(other.bounds().grow(-0.025)):
+		if other != item and other.data.mount != "rug" and not _tucks(item, other) and box.intersects(_core(other.bounds())):
 			return false
 	return true
+
+
+## قلب القطعة (نسمح بتلامس خفيف) دون أن تصبح الأبعاد سالبة للقطع الرفيعة
+static func _core(box: AABB) -> AABB:
+	var shrink := (box.size * 0.45).min(Vector3.ONE * 0.025)
+	return AABB(box.position + shrink, box.size - shrink * 2.0)
+
+
+## الكرسي يدخل تحت المكتب
+static func _tucks(a: FurnitureItem, b: FurnitureItem) -> bool:
+	return [a.data.id, b.data.id] in [["chair", "desk"], ["desk", "chair"]]
 
 
 ## يضع القطعة قرب النقطة مع الالتصاق بالشبكة والجدران
@@ -421,7 +431,7 @@ func set_view(value: int) -> void:
 
 func _process(_delta: float) -> void:
 	room.cutaway(rig.global_position, view == 0)
-	room.ceiling.visible = view == 2
+	room.ceiling.visible = view == 2 or (view == 0 and data.style == "light" and rig.global_position.y < data.wall_height)
 
 
 func _notification(what: int) -> void:

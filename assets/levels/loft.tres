@@ -11,6 +11,13 @@ wall_height = 4.5
 wall_color = Color(0.36, 0.35, 0.36, 1)
 accent_color = Color(0.14, 0.15, 0.18, 1)
 floor_material = "wood_floor"
+style = "dark"
+window_sill = 0.95
+window_top = 2.15
+cam_yaw = 0.6
+cam_pitch = 0.85
+cam_distance = 0.0
+cam_target = Vector3(0, 0, 0)
 loft_depth = 2.6
 stair_type = "wood_led"
 door_x = 4.9
@@ -137,6 +144,6 @@ start = Array[Dictionary]([{
 "level": 1,
 "rot": 0.0,
 "x": 1.2,
-"z": 0.12
+"z": 0.125
 }])
 targets = Array[Dictionary]([])

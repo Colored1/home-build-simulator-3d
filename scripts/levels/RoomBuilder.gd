@@ -27,6 +27,9 @@ func build(data: LevelData, type: String) -> void:
 	var left := _wall(Vector3(-T / 2, 0, d / 2), Vector3(-1, 0, 0), Vector3(T, h, d))
 	var right := _wall(Vector3(w + T / 2, 0, d / 2), Vector3(1, 0, 0), Vector3(T, h, d))
 
+	if data.style == "light":
+		_light_room(back, front, left, right)
+		return
 	var paint := Mesh3.mat("paint", data.wall_color)
 	var accent := Mesh3.mat("paint", data.accent_color)
 	var wx := data.window_x
@@ -94,6 +97,82 @@ func build(data: LevelData, type: String) -> void:
 	Mesh3.light(self, Vector3(w / 2, h - 0.35, d / 2), 0.35, maxf(w, d))
 	if data.loft_depth > 0:
 		_build_loft(data)
+
+
+## غرفة نهارية: جدران فاتحة، نافذة كبيرة بإطلالة وستائر، سقف أبيض بإنارة غائرة
+func _light_room(back: Node3D, front: Node3D, left: Node3D, right: Node3D) -> void:
+	var w := level.room.x
+	var d := level.room.y
+	var h := level.wall_height
+	var wall := Mesh3.mat("plaster", level.wall_color)
+	var wx := level.window_x
+	var ww := level.window_width
+	var sill := level.window_sill
+	var top := level.window_top
+	_opening(back, w, h, wx, ww, sill, top, wall, -T / 2)
+	_opening(front, w, h, level.door_x, level.door_width, 0.0, 2.1, wall, d + T / 2)
+	_slab(left, Vector3(T, h, d), Vector3(-T / 2, h / 2, d / 2), wall)
+	_slab(right, Vector3(T, h, d), Vector3(w + T / 2, h / 2, d / 2), wall)
+
+	var view := _model(back, "city_view", Vector3(wx + ww / 2, sill, -T + 0.02))
+	view.scale = Vector3(ww, top - sill, 1)
+	var frame := Mesh3.mat("metal_matte")
+	for x in [wx + 0.02, wx + ww * 0.6, wx + ww - 0.02]:
+		Mesh3.box(back, Vector3(0.045, top - sill, 0.06), Vector3(x, (top + sill) / 2, -0.04), frame, 0.008)
+	for y in [sill + 0.02, top - 0.02]:
+		Mesh3.box(back, Vector3(ww, 0.05, 0.07), Vector3(wx + ww / 2, y, -0.035), frame, 0.008)
+	_model(back, "curtain_dark", Vector3(wx - 0.01, 0.02, 0.07))
+	_model(back, "curtain_sheer", Vector3(wx + 0.43, 0.02, 0.055))
+	_model(left, "sockets", Vector3(0.0, 0.9, 1.62)).rotation.y = PI / 2
+
+	var door := Mesh3.mat("plaster", Color(0.82, 0.80, 0.76))
+	Mesh3.box(front, Vector3(level.door_width, 2.08, 0.05), Vector3(level.door_x + level.door_width / 2, 1.04, d + T / 2), door, 0.008)
+	Mesh3.box(front, Vector3(0.04, 0.12, 0.1), Vector3(level.door_x + 0.1, 1.05, d + T / 2), Mesh3.mat("steel"), 0.012)
+
+	ceiling = Node3D.new()
+	add_child(ceiling)
+	var white := Mesh3.mat("plaster", Color(0.78, 0.77, 0.74))
+	Mesh3.box(ceiling, Vector3(w + T * 2, 0.08, d + T * 2), Vector3(w / 2, h + 0.04, d / 2), white, 0.005)
+	Mesh3.box(ceiling, Vector3(w, 0.16, 0.14), Vector3(w / 2, h - 0.08, 0.07), white, 0.008)
+	var glow := StandardMaterial3D.new()
+	glow.emission_enabled = true
+	glow.emission = Color(1.0, 0.93, 0.8)
+	glow.emission_energy_multiplier = 2.5
+	Mesh3.cylinder(ceiling, 0.07, 0.012, Vector3(w * 0.62, h - 0.004, d * 0.42), Mesh3.mat("steel"))
+	Mesh3.cylinder(ceiling, 0.05, 0.012, Vector3(w * 0.62, h - 0.009, d * 0.42), glow)
+
+	var lamp := SpotLight3D.new()
+	lamp.position = Vector3(w * 0.62, h - 0.05, d * 0.5)
+	lamp.rotation.x = -PI / 2
+	lamp.spot_range = 5.0
+	lamp.spot_angle = 72.0
+	lamp.spot_angle_attenuation = 0.6
+	lamp.light_color = Color(1.0, 0.92, 0.80)
+	lamp.light_energy = 0.85
+	lamp.shadow_enabled = Settings.get_value("quality") > 0
+	lamp.shadow_blur = 2.0
+	add_child(lamp)
+	var daylight := OmniLight3D.new()
+	daylight.position = Vector3(wx + ww * 0.7, 1.7, 0.45)
+	daylight.light_color = Color(0.86, 0.91, 1.0)
+	daylight.light_energy = 0.55
+	daylight.omni_range = 3.2
+	add_child(daylight)
+	# انعكاس حقيقي للغرفة على البلاط اللامع
+	var probe := ReflectionProbe.new()
+	probe.position = Vector3(w / 2, h / 2, d / 2)
+	probe.size = Vector3(w + 0.4, h + 0.4, d + 0.4)
+	probe.box_projection = true
+	probe.interior = true
+	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED
+	add_child(probe)
+
+
+func _model(parent: Node3D, id: String, pos: Vector3) -> Node3D:
+	var node: Node3D = (load("res://assets/models/%s.glb" % id) as PackedScene).instantiate()
+	node.position = pos
+	parent.add_child(node)
+	return node
 
 
 func _build_loft(data: LevelData) -> void:

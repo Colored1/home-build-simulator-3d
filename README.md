@@ -23,3 +23,15 @@ godot --headless --script res://tests/run_tests.gd
 godot --headless --script res://tools/make_resources.gd   # يعيد توليد .tres
 ```
 الهيكل والخطة في [docs/PLAN.md](docs/PLAN.md)، وإضافة المجسمات في [assets/models](assets/models/README.md).
+
+## المجسمات
+
+مجسمات غرفة المكتب (`assets/models/*.glb`) مولَّدة بسكربت Blender:
+
+```
+pip install bpy numpy pillow
+python tools/blender/build_models.py          # كل المجسمات
+python tools/blender/build_models.py bed desk # مجسمات محددة
+```
+
+قطع غرفة اللوفت (الكنب والتلفاز وغيرها) ما زالت مجسمات مبسطة.

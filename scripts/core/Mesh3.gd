@@ -4,7 +4,7 @@ class_name Mesh3
 static var _rounded := {}
 static var _led: StandardMaterial3D
 static var _shadow: StandardMaterial3D
-static var led_color := Color(1.0, 0.46, 0.12)
+static var led_color := Color(1.0, 0.66, 0.34)
 
 
 static func mat(id: String, tint := Color(0, 0, 0, 0)) -> StandardMaterial3D:
@@ -114,6 +114,7 @@ static func light(parent: Node3D, pos: Vector3, energy := 1.0, reach := 2.2) -> 
 	var node := OmniLight3D.new()
 	node.position = pos
 	node.light_energy = energy
+	node.omni_attenuation = 1.4
 	node.omni_range = reach
 	node.light_color = led_color
 	node.visible = led_color.v > 0.05

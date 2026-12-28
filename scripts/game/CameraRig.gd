@@ -19,13 +19,24 @@ func orbit(delta: Vector2) -> void:
 	if top:
 		return
 	yaw -= delta.x * 0.007 * k
-	pitch = clampf(pitch + delta.y * 0.005 * k, 0.2, 1.45)
+	pitch = clampf(pitch + delta.y * 0.005 * k, 0.1, 1.45)
 	refresh()
 
 
 func zoom(factor: float) -> void:
-	distance = clampf(distance * factor, 3.0, 18.0)
+	distance = clampf(distance * factor, 2.0, 18.0)
 	refresh()
+
+
+## زاوية البداية الخاصة بالقالب
+func setup(data: LevelData) -> void:
+	target = Vector3(data.room.x / 2, 0.5 if data.loft_depth == 0 else 1.6, data.room.y / 2)
+	distance = maxf(data.room.x, data.room.y) * (1.7 if data.loft_depth == 0 else 1.95)
+	yaw = data.cam_yaw
+	pitch = data.cam_pitch
+	if data.cam_distance > 0:
+		distance = data.cam_distance
+		target = data.cam_target
 
 
 func refresh() -> void:

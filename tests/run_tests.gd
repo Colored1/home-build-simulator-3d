@@ -88,7 +88,7 @@ func _run() -> void:
 	await _close(menu)
 
 	var level = await _open("level_1", false)
-	_check(level.items.size() == 12, "level 1 loaded")
+	_check(level.items.size() == 14, "level 1 loaded (%d)" % level.items.size())
 	_check(_overlaps(level).is_empty(), "start layout valid %s" % [_overlaps(level)])
 	var start: float = level.result.percent
 	_check(start < 50.0, "start is not passing (%.0f%%)" % start)
@@ -96,56 +96,56 @@ func _run() -> void:
 	level._update_score()
 	_check(_overlaps(level).is_empty(), "solution layout valid %s" % [_overlaps(level)])
 	_check(level.result.percent >= 99.0 and level.result.stars == 3, "solution scores 3 stars (%.1f%%)" % level.result.percent)
-	var monitor = level.items.filter(func(i): return i.data.id == "monitor")[0]
-	_check(absf(monitor.position.y - 0.75) < 0.01, "monitor sits on desk")
-
-	var desk = level.items.filter(func(i): return i.data.id == "desk")[0]
-	_check(level.carried_by(desk).size() == 2, "desk carries monitor and keyboard")
-	var bed = level.items.filter(func(i): return i.data.id == "bed")[0]
+	var find := func(id): return level.items.filter(func(i): return i.data.id == id)[0]
+	for id in ["desk_lamp", "laptop", "pot_small", "pencil_cup", "books"]:
+		_check(absf(find.call(id).position.y - 0.75) < 0.01, id + " sits on desk")
+	_check(level.carried_by(find.call("desk")).size() == 5, "desk carries its items")
+	for id in level.data.targets.map(func(t): return t.id):
+		_check(FurnitureFactory.data(id).model_path != "" and ResourceLoader.exists(FurnitureFactory.data(id).model_path), "real model " + id)
+	var bed = find.call("bed")
 	bed.rot = 270
 	level._update_score()
 	_check(level.result.percent < 99.0, "wrong rotation lowers score")
 	bed.rot = 90
-	var chair = level.items.filter(func(i): return i.data.id == "chair")[0]
-	level.move_item(chair, 4.35, 4.0)
+	var chair = find.call("chair")
+	level.move_item(chair, 2.1, 3.2)
 	level._update_score()
 	_check(level.result.blocking.size() == 1, "blocking the door is penalised")
-
 	level._select(chair)
 	level.hint()
 	_check(level._ghost != null, "hint shows target")
-	level._load_items(level.data.start)
-	level._update_score()
 
-	# سحب باللمس: من مكان القطعة على الشاشة إلى هدفها
-	var plant = level.items.filter(func(i): return i.data.id == "plant")[0]
-	level.begin_drag(plant, level.rig.unproject_position(Vector3(plant.position.x, 0, plant.position.z)))
-	level.drag_to(level.rig.unproject_position(Vector3(1.25, 0, 0.25)))
+	# سحب باللمس
+	level.set_view(1)
+	level._process(0.0)
+	await process_frame
+	level.move_item(chair, 1.6, 2.6)
+	level.begin_drag(chair, level.rig.unproject_position(Vector3(1.6, 0, 2.6)))
+	level.drag_to(level.rig.unproject_position(Vector3(1.9, 0, 2.3)))
 	level.end_drag()
-	_check(Vector2(plant.position.x, plant.position.z).distance_to(Vector2(1.25, 0.25)) < 0.15, "drag moves piece")
-	_check(level.pick(level.rig.unproject_position(plant.position + Vector3(0, 0.8, 0))) != null, "tap picks a piece")
-	var before: Vector3 = plant.position
-	level.begin_drag(plant, level.rig.unproject_position(Vector3(before.x, 0, before.z)))
-	level.drag_to(level.rig.unproject_position(Vector3(4.9, 0, 1.2)))
+	_check(Vector2(chair.position.x, chair.position.z).distance_to(Vector2(1.9, 2.3)) < 0.15, "drag moves piece")
+	_check(level.pick(level.rig.unproject_position(chair.position + Vector3(0, 0.5, 0))) != null, "tap picks a piece")
+	var before: Vector3 = chair.position
+	level.begin_drag(chair, level.rig.unproject_position(Vector3(before.x, 0, before.z)))
+	level.drag_to(level.rig.unproject_position(Vector3(1.1, 0, 0.6)))
 	level.end_drag()
-	_check(plant.position.is_equal_approx(before), "overlapping drop is reverted")
+	_check(chair.position.is_equal_approx(before), "overlapping drop is reverted")
 
-	level._select(plant)
-	var rot: float = plant.rot
-	_check(level.rotate_selected() and absf(plant.rot - rot - 45.0) < 0.1, "rotate 45")
+	level._select(chair)
+	var rot: float = chair.rot
+	_check(level.rotate_selected() and absf(wrapf(chair.rot - rot, 0, 360) - 45.0) < 0.1, "rotate 45")
 	level.delete_selected()
-	_check(level.items.size() == 11, "delete")
-	_check(level.add_item("armchair") and level.items.size() == 12 and _overlaps(level).is_empty(), "add from catalog")
+	_check(level.items.size() == 13, "delete")
+	_check(level.add_item("nightstand") and level.items.size() == 14 and _overlaps(level).is_empty(), "add from catalog")
 	level.finish()
 	_check(level.hud.has_popup(), "result popup")
-	var saved: int = game.progress.layouts["level_1"].items.size()
+	var saved: int = game.progress.layouts[game.layout_key()].items.size()
 	await _close(level)
 	level = await _open("level_1", false)
-	_check(level.items.size() == saved and level.items.any(func(i): return i.data.id == "armchair"), "continue restores layout")
-	level.set_view(1)
+	_check(level.items.size() == saved and level.items.any(func(i): return i.data.id == "nightstand"), "continue restores layout")
 	level.set_view(2)
 	await _frames(30)
-	_check(level.player.global_position.y < 0.1 and level.player.global_position.y > -0.1, "first person stands on floor")
+	_check(absf(level.player.global_position.y) < 0.1, "first person stands on floor")
 	await _close(level)
 
 	level = await _open("loft", true)
@@ -171,7 +171,7 @@ func _run() -> void:
 		await _frames(30)
 		await _walk(player, route)
 		_check(absf(player.global_position.y - 2.7) < 0.15, "climb %s stairs %s" % [type, player.global_position])
-	_check(game.progress.layouts["loft:free"].stair == "storage", "stair type saved")
+	_check(game.progress.layouts["loft:free:v2"].stair == "storage", "stair type saved")
 	await _close(level)
 
 	print("%d failure(s)" % _failures)

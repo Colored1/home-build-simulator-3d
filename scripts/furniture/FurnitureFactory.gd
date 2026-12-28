@@ -2,7 +2,8 @@ class_name FurnitureFactory
 ## يبني شكل القطعة: من ملف GLB إن وُجد، وإلا مجسم بديل نظيف مولّد بالكود
 
 const IDS := ["bed", "nightstand", "desk", "chair", "monitor", "keyboard", "pc", "rug", "wardrobe",
-	"lamp", "plant", "shelf", "sofa", "coffee_table", "tv_unit", "tv", "armchair"]
+	"lamp", "plant", "shelf", "sofa", "coffee_table", "tv_unit", "tv", "armchair",
+	"shelf_decor", "pegboard", "wall_art", "desk_lamp", "laptop", "pot_small", "pencil_cup", "books", "hanging_plant"]
 
 
 static func data(id: String) -> FurnitureData:
@@ -12,14 +13,27 @@ static func data(id: String) -> FurnitureData:
 static func build(d: FurnitureData) -> Node3D:
 	var root := Node3D.new()
 	if d.model_path != "" and ResourceLoader.exists(d.model_path):
-		root.add_child((load(d.model_path) as PackedScene).instantiate())
+		var model: Node = (load(d.model_path) as PackedScene).instantiate()
+		_share_led(model)
+		root.add_child(model)
 	else:
 		_placeholder(root, d)
 	for p in d.led_points:
-		Mesh3.light(root, p, 0.9, 1.8)
+		Mesh3.light(root, p, 0.5 if d.mount == "wall" else 0.7, 1.3)
 	if d.mount == "floor":
 		Mesh3.contact_shadow(root, Vector2(d.size.x, d.size.z))
 	return root
+
+
+## شرائط LED داخل المجسم تتبع لون الإضاءة المختار
+static func _share_led(node: Node) -> void:
+	if node is MeshInstance3D:
+		for i in node.mesh.get_surface_count():
+			var material: Material = node.mesh.surface_get_material(i)
+			if material and material.resource_name.begins_with("led_"):
+				node.set_surface_override_material(i, Mesh3.led_material())
+	for child in node.get_children():
+		_share_led(child)
 
 
 static func _placeholder(n: Node3D, d: FurnitureData) -> void:

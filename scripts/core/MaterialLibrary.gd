@@ -10,6 +10,7 @@ const DEFS := {
 	"tile_ceramic": {"name": "بلاط سيراميك", "color": Color(0.86, 0.84, 0.80), "metallic": 0.0, "roughness": 0.18, "pattern": "tiles", "size": 1.2},
 	"marble": {"name": "رخام", "color": Color(0.93, 0.92, 0.90), "metallic": 0.0, "roughness": 0.08, "pattern": "marble", "size": 2.0},
 	"concrete": {"name": "خرسانة", "color": Color(0.60, 0.59, 0.57), "metallic": 0.0, "roughness": 0.92, "pattern": "grain", "size": 2.0},
+	"plaster": {"name": "جص ناعم", "color": Color(0.74, 0.71, 0.66), "metallic": 0.0, "roughness": 0.92, "pattern": "", "size": 1.0},
 	"paint": {"name": "دهان جدران", "color": Color(0.83, 0.77, 0.66), "metallic": 0.0, "roughness": 0.85, "pattern": "grain", "size": 1.5},
 	"wood_oak": {"name": "خشب بلوط", "color": Color(0.66, 0.45, 0.25), "metallic": 0.0, "roughness": 0.55, "pattern": "wood", "size": 1.0},
 	"wood_dark": {"name": "خشب داكن", "color": Color(0.36, 0.21, 0.11), "metallic": 0.0, "roughness": 0.45, "pattern": "wood", "size": 1.0},
@@ -18,6 +19,7 @@ const DEFS := {
 	"plastic": {"name": "بلاستيك", "color": Color(0.85, 0.20, 0.18), "metallic": 0.0, "roughness": 0.32, "pattern": "", "size": 1.0},
 	"glass": {"name": "زجاج", "color": Color(0.65, 0.82, 0.90, 0.28), "metallic": 0.1, "roughness": 0.04, "pattern": "", "size": 1.0},
 	"fabric": {"name": "قماش", "color": Color(0.30, 0.42, 0.58), "metallic": 0.0, "roughness": 1.0, "pattern": "weave", "size": 0.5},
+	"tile_cream": {"name": "بلاط كريمي لامع", "color": Color(0.62, 0.57, 0.50), "metallic": 0.0, "roughness": 0.06, "pattern": "polished", "size": 1.6},
 	"wood_floor": {"name": "أرضية خشبية", "color": Color(0.36, 0.25, 0.17), "metallic": 0.0, "roughness": 0.38, "pattern": "wood", "size": 1.4},
 	"metal_matte": {"name": "معدن مطفي", "color": Color(0.09, 0.09, 0.10), "metallic": 0.7, "roughness": 0.55, "pattern": "", "size": 1.0},
 	"screen": {"name": "شاشة", "color": Color(0.02, 0.03, 0.05), "metallic": 0.3, "roughness": 0.06, "pattern": "", "size": 1.0},
@@ -73,7 +75,7 @@ func _create(id: String, tint: Color) -> StandardMaterial3D:
 		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		mat.metallic_specular = 0.9
-	elif id == "marble" or id == "tile_ceramic":
+	elif id in ["marble", "tile_ceramic", "tile_cream"]:
 		mat.clearcoat_enabled = true
 		mat.clearcoat = 0.5
 		mat.clearcoat_roughness = 0.05
@@ -101,6 +103,10 @@ func _get_textures(pattern: String) -> Dictionary:
 					var grout := x % 128 < 3 or y % 128 < 3
 					shade = 0.62 if grout else 0.97 + n * 0.03
 					h = 0.0 if grout else 1.0
+				"polished":
+					var joint := x % 128 < 1 or y % 128 < 1
+					shade = 0.86 if joint else 0.98 + n * 0.035
+					h = 0.8 if joint else 1.0
 				"marble":
 					var vein: float = pow(1.0 - absf(sin(TAU * 2.0 * x / TEX_SIZE + n * 7.0)), 8.0)
 					shade = 1.0 - vein * 0.35 + n * 0.04

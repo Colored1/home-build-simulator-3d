@@ -10,9 +10,9 @@ var _page := "home"
 
 func _ready() -> void:
 	get_tree().quit_on_go_back = false
-	Mesh3.set_led_color(Color(1.0, 0.46, 0.12))
-	_env = Stage.create(self)
+	Mesh3.set_led_color(Color(1.0, 0.66, 0.34))
 	var data: LevelData = load("res://assets/levels/level_1.tres")
+	_env = Stage.create(self, data.style)
 	var room := RoomBuilder.new()
 	add_child(room)
 	room.build(data, "")
@@ -25,12 +25,10 @@ func _ready() -> void:
 			item.position.y = 0.75
 		item.rot = e.rot
 	_rig = CameraRig.new()
-	_rig.target = Vector3(data.room.x / 2, 0.7, data.room.y / 2)
-	_rig.distance = 9.0
-	_rig.pitch = 0.62
+	_rig.setup(data)
 	add_child(_rig)
 	_rig.current = true
-	room.cutaway(Vector3(20, 10, 20), true)
+	room.cutaway(Vector3(20, 2, 20), true)
 
 	var layer := CanvasLayer.new()
 	add_child(layer)
@@ -64,12 +62,12 @@ func _ready() -> void:
 
 ## إزاحة الغرفة بعيداً عن لوحة القائمة حسب اتجاه اللغة
 func _frame() -> void:
-	_rig.h_offset = 1.9 if Settings.get_value("language") == "ar" else -1.9
+	_rig.h_offset = 0.95 if Settings.get_value("language") == "ar" else -0.95
 
 
 func _process(delta: float) -> void:
 	_time += delta
-	_rig.yaw = 0.65 + sin(_time * 0.2) * 0.22
+	_rig.yaw = 0.3 + sin(_time * 0.2) * 0.12
 	_rig.refresh()
 
 
@@ -90,14 +88,14 @@ func show_page(page: String) -> void:
 			UiKit.button(box, "معرض القوالب الحر", show_page.bind("gallery"))
 			UiKit.button(box, "الإعدادات", show_page.bind("settings"))
 		"levels":
-			UiKit.button(box, "المرحلة 1: غرفة قيمنق مودرن", func() -> void: Game.open_level("level_1", false))
+			UiKit.button(box, "المرحلة 1: غرفة المكتب المودرن", func() -> void: Game.open_level("level_1", false))
 			var stars := Stars.new(14)
 			stars.count = int(Game.progress.stars.get("level_1", 0))
 			box.add_child(stars)
 			_locked("المرحلة 2: لوفت بدور علوي")
 			_locked("المرحلة 3: الفيلا الحديثة")
 		"gallery":
-			UiKit.button(box, "غرفة القيمنق", func() -> void: Game.open_level("level_1", true))
+			UiKit.button(box, "غرفة المكتب المودرن", func() -> void: Game.open_level("level_1", true))
 			UiKit.button(box, "غرفة اللوفت", func() -> void: Game.open_level("loft", true))
 			_locked("الفيلا الحديثة")
 		"settings":

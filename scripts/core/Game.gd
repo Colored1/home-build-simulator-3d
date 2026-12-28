@@ -28,7 +28,7 @@ func open_menu() -> void:
 
 
 func layout_key() -> String:
-	return level_id + (":free" if free_edit else "")
+	return level_id + (":free" if free_edit else "") + ":v2"
 
 
 func save() -> void:

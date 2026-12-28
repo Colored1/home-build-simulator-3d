@@ -6,11 +6,11 @@
 script = ExtResource("1_qq4sr")
 id = "shelf"
 display_name = "رف"
-size = Vector3(1.2, 0.3, 0.24)
+size = Vector3(1.4, 0.34, 0.25)
 mount = "wall"
-mount_height = 1.6
+mount_height = 1.56
 surface_height = 0.0
 symmetry = 360.0
-snap_points = PackedVector3Array(0, 0, -0.12)
-led_points = PackedVector3Array()
+snap_points = PackedVector3Array(0, 0, -0.125)
+led_points = PackedVector3Array(-0.3, -0.1, 0.02, 0.35, -0.1, 0.02)
 model_path = "res://assets/models/shelf.glb"

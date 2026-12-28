@@ -6,11 +6,11 @@
 script = ExtResource("1_5l0na")
 id = "bed"
 display_name = "سرير"
-size = Vector3(1.6, 0.95, 2.15)
+size = Vector3(1.08, 0.98, 2.14)
 mount = "floor"
 mount_height = 0.0
 surface_height = 0.0
 symmetry = 360.0
-snap_points = PackedVector3Array(0, 0, -1.075)
-led_points = PackedVector3Array(0, 0.1, 0.7)
+snap_points = PackedVector3Array(0, 0, -1.07)
+led_points = PackedVector3Array()
 model_path = "res://assets/models/bed.glb"

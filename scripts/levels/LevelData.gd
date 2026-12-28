@@ -9,6 +9,15 @@ extends Resource
 @export var wall_color := Color(0.24, 0.25, 0.29)
 @export var accent_color := Color(0.14, 0.15, 0.18)
 @export var floor_material := "wood_floor"
+## dark = أجواء ليلية بإضاءة مخفية ، light = غرفة نهارية فاتحة
+@export var style := "dark"
+@export var window_sill := 0.95
+@export var window_top := 2.15
+## زاوية الكاميرا الافتتاحية (المسافة 0 = تلقائي)
+@export var cam_yaw := 0.6
+@export var cam_pitch := 0.85
+@export var cam_distance := 0.0
+@export var cam_target := Vector3.ZERO
 ## عمق الدور العلوي (0 = لا يوجد)
 @export var loft_depth := 0.0
 @export var stair_type := ""

@@ -6,11 +6,11 @@
 script = ExtResource("1_r2vct")
 id = "plant"
 display_name = "نبتة"
-size = Vector3(0.42, 1.05, 0.42)
+size = Vector3(0.5, 1, 0.5)
 mount = "floor"
 mount_height = 0.0
 surface_height = 0.0
 symmetry = 0.0
-snap_points = PackedVector3Array(0, 0, -0.21)
+snap_points = PackedVector3Array(0, 0, -0.25)
 led_points = PackedVector3Array()
 model_path = "res://assets/models/plant.glb"
