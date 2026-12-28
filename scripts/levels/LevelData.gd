@@ -13,6 +13,13 @@ extends Resource
 @export var style := "dark"
 @export var window_sill := 0.95
 @export var window_top := 2.15
+## ستائر مبنية ومقابس جدارية (للغرف النهارية)
+@export var curtains := true
+@export var wall_sockets := true
+## إنارة أدفأ (غرف النوم)
+@export var warm := false
+## ألواح خشبية على الجدار الأيسر: من position.y بطول size.y على امتداد z
+@export var slats := Rect2()
 ## زاوية الكاميرا الافتتاحية (المسافة 0 = تلقائي)
 @export var cam_yaw := 0.6
 @export var cam_pitch := 0.85

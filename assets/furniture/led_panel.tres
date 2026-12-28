@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_7ko4v"]
+
+[resource]
+script = ExtResource("1_7ko4v")
+id = "led_panel"
+display_name = "إضاءة خلفية"
+size = Vector3(0.76, 0.58, 0.04)
+mount = "wall"
+mount_height = 1.45
+surface_height = 0.0
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.02)
+led_points = PackedVector3Array(0, 0.25, 0.15)
+model_path = "res://assets/models/led_panel.glb"

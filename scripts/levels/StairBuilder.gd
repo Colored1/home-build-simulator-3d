@@ -40,12 +40,17 @@ static func _straight(root: Node3D, type: String, rise: float, edge: float) -> v
 	var dark := Mesh3.mat("wood_dark")
 	var metal := Mesh3.mat("metal_matte")
 	var cx := WIDTH / 2 + 0.01
+	if type != "metal":
+		var treads := []
+		for i in STEPS:
+			var z := edge + RUN - depth * (i + 0.5)
+			treads.append(Transform3D(Basis(), Vector3(cx, step_h * (i + 1), z)))
+		Mesh3.multi(root, Mesh3.model_mesh("stair_tread"), treads)
 	for i in STEPS:
 		var top := step_h * (i + 1)
 		var z := edge + RUN - depth * (i + 0.5)
 		match type:
 			"wood_led":
-				Mesh3.box(root, Vector3(WIDTH, 0.06, depth + 0.02), Vector3(cx, top - 0.03, z), oak, 0.015)
 				Mesh3.box(root, Vector3(WIDTH - 0.04, step_h, 0.03), Vector3(cx, top - step_h / 2 - 0.02, z - depth / 2), dark, 0.006)
 				Mesh3.strip(root, Vector3(WIDTH - 0.12, 0.012, 0.015), Vector3(cx, top - 0.066, z + depth / 2 - 0.01))
 			"metal":
@@ -53,7 +58,6 @@ static func _straight(root: Node3D, type: String, rise: float, edge: float) -> v
 				Mesh3.box(root, Vector3(WIDTH, 0.012, 0.025), Vector3(cx, top, z + depth / 2 - 0.03), Mesh3.mat("steel"), 0.004)
 			"storage":
 				Mesh3.box(root, Vector3(WIDTH - 0.02, top - 0.04, depth), Vector3(cx, (top - 0.04) / 2, z), Mesh3.mat("paint", Color(0.2, 0.21, 0.25)), 0.008)
-				Mesh3.box(root, Vector3(WIDTH, 0.05, depth + 0.02), Vector3(cx, top - 0.025, z), oak, 0.012)
 				var drawers := int(top / 0.45)
 				for k in drawers:
 					Mesh3.box(root, Vector3(0.02, 0.38, depth - 0.04), Vector3(WIDTH + 0.005, 0.24 + k * 0.45, z), dark, 0.006)
@@ -83,15 +87,20 @@ static func _spiral(root: Node3D, rise: float, edge: float) -> void:
 	var oak := Mesh3.mat("wood_oak")
 	var count := 18
 	Mesh3.cylinder(root, 0.07, rise + 1.0, center + Vector3(0, (rise + 1.0) / 2, 0), metal)
+	var treads := []
 	for i in count:
 		var a := deg_to_rad(SPIRAL_START + SPIRAL_SWEEP * (i + 0.5) / count)
 		var top := rise * (i + 1) / count
 		var out := Vector3(cos(a), 0, sin(a))
-		var step := Mesh3.box(root, Vector3(SPIRAL_RADIUS - 0.05, 0.05, 0.31),
-			center + out * (SPIRAL_RADIUS / 2) + Vector3(0, top - 0.04, 0), oak, 0.015)
+		var step := Node3D.new()
+		step.position = center + out * (SPIRAL_RADIUS / 2) + Vector3(0, top - 0.04, 0)
 		step.rotation.y = -a
+		root.add_child(step)
+		treads.append(Transform3D(Basis(Vector3.UP, -a) * Basis.from_scale(Vector3(SPIRAL_RADIUS - 0.05, 0.9, 1.15)),
+			step.position + Vector3(0, 0.025, 0)))
 		Mesh3.strip(step, Vector3(SPIRAL_RADIUS - 0.2, 0.01, 0.015), Vector3(0, -0.03, 0.12))
 		Mesh3.box(root, Vector3(0.025, 0.95, 0.025), center + out * (SPIRAL_RADIUS - 0.04) + Vector3(0, top + 0.45, 0), metal, 0.008)
+	Mesh3.multi(root, Mesh3.model_mesh("stair_tread"), treads)
 	var faces := PackedVector3Array()
 	var segments := 60
 	for i in segments:

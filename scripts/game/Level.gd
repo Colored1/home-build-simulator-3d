@@ -126,7 +126,7 @@ func base_y(floor_index: int) -> float:
 
 func height_for(item: FurnitureItem) -> float:
 	var y := base_y(item.level)
-	if item.data.mount == "wall":
+	if item.data.mount in ["wall", "ceiling"]:
 		return y + item.data.mount_height
 	if item.data.mount == "surface":
 		var point := Vector2(item.position.x, item.position.z)
@@ -166,7 +166,10 @@ static func _core(box: AABB) -> AABB:
 
 ## الكرسي يدخل تحت المكتب
 static func _tucks(a: FurnitureItem, b: FurnitureItem) -> bool:
-	return [a.data.id, b.data.id] in [["chair", "desk"], ["desk", "chair"]]
+	for pair in [["chair", "desk"], ["gchair", "gdesk"], ["gchair", "gdesk_side"], ["bar_stool", "island"]]:
+		if a.data.id in pair and b.data.id in pair and a.data.id != b.data.id:
+			return true
+	return false
 
 
 ## يضع القطعة قرب النقطة مع الالتصاق بالشبكة والجدران
@@ -216,12 +219,20 @@ func rotate_selected() -> bool:
 		selected.transform = before
 		_fail("لا يوجد مكان هنا، القطع تتداخل.")
 		return false
+	_spin(selected)
 	for o in carried:
 		var offset: Vector3 = (o.position - center).rotated(Vector3.UP, PI / 4)
 		o.position = selected.position + offset
 		o.rot = o.rot + 45.0
 	_commit()
 	return true
+
+
+## دوران ناعم بالكواترنيون: المنطق يدور فوراً والمجسم يلحق به
+func _spin(item: FurnitureItem) -> void:
+	var model: Node3D = item.get_child(0)
+	model.quaternion = Quaternion(Vector3.UP, -PI / 4)
+	model.create_tween().tween_property(model, "quaternion", Quaternion.IDENTITY, 0.25).set_trans(Tween.TRANS_SINE)
 
 
 func delete_selected() -> void:
@@ -308,7 +319,7 @@ func finish() -> void:
 	Settings.play("win" if result.passed else "error")
 	if not result.blocking.is_empty():
 		hud.message.text = "ابعد الأثاث عن الباب والممر."
-	hud.show_result(int(result.percent), result.stars)
+	hud.show_result(int(result.percent), result.stars, result.passed and Game.next_level(key) != "")
 
 
 func hint() -> void:
@@ -363,6 +374,7 @@ func _clear_hint() -> void:
 func _on_action(name_: String, value: Variant) -> void:
 	match name_:
 		"menu": Game.open_menu()
+		"next": Game.open_level(Game.next_level(Game.level_id), false)
 		"free":
 			free_edit = not free_edit
 			hud.set_free(free_edit, true)

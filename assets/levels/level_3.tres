@@ -1,0 +1,188 @@
+[gd_resource type="Resource" script_class="LevelData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/LevelData.gd" id="1_218w5"]
+
+[resource]
+script = ExtResource("1_218w5")
+id = "level_3"
+title = "ركن المعيشة والتلفاز"
+room = Vector2(4.6, 4.2)
+wall_height = 2.8
+wall_color = Color(0.7, 0.67, 0.61, 1)
+accent_color = Color(0.14, 0.15, 0.18, 1)
+floor_material = "tile_cream"
+style = "light"
+window_sill = 0.7
+window_top = 2.35
+curtains = true
+wall_sockets = false
+warm = false
+slats = Rect2(0, 0.85, 0, 2.3)
+cam_yaw = 0.2
+cam_pitch = 0.38
+cam_distance = 5.7
+cam_target = Vector3(2.1, 0.7, 1.8)
+loft_depth = 0.0
+stair_type = ""
+door_x = 3.5
+door_width = 0.9
+window_x = 1.2
+window_width = 1.6
+sockets = PackedVector2Array()
+clear_zones = Array[Rect2]([Rect2(3.5, 3.65, 0.9, 0.55)])
+start = Array[Dictionary]([{
+"anchor": "",
+"id": "tv_float",
+"level": 0,
+"rot": 270.0,
+"x": 4.4,
+"z": 1.5
+}, {
+"anchor": "",
+"id": "tv",
+"level": 0,
+"rot": 0.0,
+"x": 3.2,
+"z": 2.7
+}, {
+"anchor": "",
+"id": "sofa",
+"level": 0,
+"rot": 180.0,
+"x": 1.4,
+"z": 3.6
+}, {
+"anchor": "",
+"id": "coffee_table",
+"level": 0,
+"rot": 0.0,
+"x": 3.6,
+"z": 1.0
+}, {
+"anchor": "",
+"id": "rug_big",
+"level": 0,
+"rot": 0.0,
+"x": 2.8,
+"z": 2.6
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 90.0,
+"x": 1.0,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "lamp",
+"level": 0,
+"rot": 0.0,
+"x": 2.0,
+"z": 1.6
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 2.6,
+"z": 1.9
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 4.2,
+"z": 3.0
+}, {
+"anchor": "",
+"id": "wall_art",
+"level": 0,
+"rot": 90.0,
+"x": 0.02,
+"z": 3.3
+}, {
+"anchor": "",
+"id": "wall_art",
+"level": 0,
+"rot": 180.0,
+"x": 2.0,
+"z": 4.18
+}])
+targets = Array[Dictionary]([{
+"anchor": "wall",
+"id": "tv_float",
+"level": 0,
+"rot": 90.0,
+"x": 0.23,
+"z": 2.0
+}, {
+"anchor": "wall",
+"id": "tv",
+"level": 0,
+"rot": 90.0,
+"x": 0.2,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "sofa",
+"level": 0,
+"rot": 270.0,
+"x": 3.45,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "coffee_table",
+"level": 0,
+"rot": 90.0,
+"x": 2.0,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "rug_big",
+"level": 0,
+"rot": 90.0,
+"x": 2.15,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 0.0,
+"x": 1.9,
+"z": 0.65
+}, {
+"anchor": "wall",
+"id": "lamp",
+"level": 0,
+"rot": 0.0,
+"x": 4.25,
+"z": 0.4
+}, {
+"anchor": "wall",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 0.35,
+"z": 0.4
+}, {
+"anchor": "wall",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 0.35,
+"z": 3.75
+}, {
+"anchor": "wall",
+"id": "wall_art",
+"level": 0,
+"rot": 0.0,
+"x": 3.45,
+"z": 0.02
+}, {
+"anchor": "wall",
+"id": "wall_art",
+"level": 0,
+"rot": 0.0,
+"x": 4.0,
+"z": 0.02
+}])

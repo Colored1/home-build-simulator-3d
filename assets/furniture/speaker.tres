@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_3y35k"]
+
+[resource]
+script = ExtResource("1_3y35k")
+id = "speaker"
+display_name = "سماعة"
+size = Vector3(0.14, 0.22, 0.14)
+mount = "surface"
+mount_height = 0.0
+surface_height = 0.0
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.07)
+led_points = PackedVector3Array()
+model_path = "res://assets/models/speaker.glb"

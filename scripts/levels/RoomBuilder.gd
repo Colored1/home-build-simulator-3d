@@ -42,9 +42,8 @@ func build(data: LevelData, type: String) -> void:
 	# نافذة ليلية بإطار أسود
 	var night := StandardMaterial3D.new()
 	night.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	night.albedo_color = Color(0.10, 0.17, 0.33)
+	night.albedo_color = Color(0.015, 0.03, 0.09)
 	Mesh3.box(back, Vector3(ww, 1.2, 0.01), Vector3(wx + ww / 2, 1.55, -T + 0.01), night, 0.002)
-	Mesh3.box(back, Vector3(ww, 1.2, 0.012), Vector3(wx + ww / 2, 1.55, -T / 2), Mesh3.mat("glass"), 0.002)
 	var frame := Mesh3.mat("metal_matte")
 	for x in [wx, wx + ww / 2, wx + ww]:
 		Mesh3.box(back, Vector3(0.04, 1.2, 0.07), Vector3(x, 1.55, -0.02), frame, 0.008)
@@ -55,11 +54,12 @@ func build(data: LevelData, type: String) -> void:
 	Mesh3.box(front, Vector3(0.04, 0.12, 0.1), Vector3(data.door_x + 0.1, 1.05, d + T / 2), Mesh3.mat("steel"), 0.012)
 
 	# شرائح خشبية خلف منطقة المكتب + مقابس الكهرباء
-	var slat := Mesh3.mat("wood_dark")
+	var slats := []
 	var x0 := wx + ww + 0.25
 	while x0 < w - 0.1:
-		Mesh3.box(back, Vector3(0.07, h - 0.15, 0.025), Vector3(x0, (h - 0.15) / 2, 0.012), slat, 0.008)
+		slats.append(Transform3D(Basis.from_scale(Vector3(1, h - 0.15, 1)), Vector3(x0, 0, 0)))
 		x0 += 0.14
+	Mesh3.multi(back, Mesh3.model_mesh("wood_slat"), slats, Mesh3.mat("wood_dark"))
 	for s in data.sockets:
 		var parent := back if s.y < 0.2 else left
 		var size := Vector3(0.12, 0.08, 0.012) if s.y < 0.2 else Vector3(0.012, 0.08, 0.12)
@@ -97,6 +97,10 @@ func build(data: LevelData, type: String) -> void:
 	Mesh3.light(self, Vector3(w / 2, h - 0.35, d / 2), 0.35, maxf(w, d))
 	if data.loft_depth > 0:
 		_build_loft(data)
+		_probe(0.0, LOFT_HEIGHT)
+		_probe(LOFT_HEIGHT, h - LOFT_HEIGHT)
+	else:
+		_probe(0.0, h)
 
 
 ## غرفة نهارية: جدران فاتحة، نافذة كبيرة بإطلالة وستائر، سقف أبيض بإنارة غائرة
@@ -121,9 +125,19 @@ func _light_room(back: Node3D, front: Node3D, left: Node3D, right: Node3D) -> vo
 		Mesh3.box(back, Vector3(0.045, top - sill, 0.06), Vector3(x, (top + sill) / 2, -0.04), frame, 0.008)
 	for y in [sill + 0.02, top - 0.02]:
 		Mesh3.box(back, Vector3(ww, 0.05, 0.07), Vector3(wx + ww / 2, y, -0.035), frame, 0.008)
-	_model(back, "curtain_dark", Vector3(wx - 0.01, 0.02, 0.07))
-	_model(back, "curtain_sheer", Vector3(wx + 0.43, 0.02, 0.055))
-	_model(left, "sockets", Vector3(0.0, 0.9, 1.62)).rotation.y = PI / 2
+	if level.curtains:
+		_model(back, "curtain_dark", Vector3(wx - 0.01, 0.02, 0.07))
+		_model(back, "curtain_sheer", Vector3(wx + 0.43, 0.02, 0.055))
+	if level.wall_sockets:
+		_model(left, "sockets", Vector3(0.0, 0.9, 1.62)).rotation.y = PI / 2
+	if level.slats.size.y > 0:
+		var slats := []
+		var z := level.slats.position.y
+		while z <= level.slats.end.y:
+			slats.append(Transform3D(Basis(Vector3.UP, PI / 2).scaled(Vector3(1, h - 0.2, 1)), Vector3(0, 0, z)))
+			z += 0.11
+		Mesh3.multi(left, Mesh3.model_mesh("wood_slat"), slats)
+		Mesh3.strip(left, Vector3(0.012, 0.012, level.slats.size.y), Vector3(0.02, h - 0.18, level.slats.get_center().y))
 
 	var door := Mesh3.mat("plaster", Color(0.82, 0.80, 0.76))
 	Mesh3.box(front, Vector3(level.door_width, 2.08, 0.05), Vector3(level.door_x + level.door_width / 2, 1.04, d + T / 2), door, 0.008)
@@ -147,7 +161,7 @@ func _light_room(back: Node3D, front: Node3D, left: Node3D, right: Node3D) -> vo
 	lamp.spot_range = 5.0
 	lamp.spot_angle = 72.0
 	lamp.spot_angle_attenuation = 0.6
-	lamp.light_color = Color(1.0, 0.92, 0.80)
+	lamp.light_color = Color(1.0, 0.84, 0.64) if level.warm else Color(1.0, 0.92, 0.80)
 	lamp.light_energy = 0.85
 	lamp.shadow_enabled = Settings.get_value("quality") > 0
 	lamp.shadow_blur = 2.0
@@ -159,9 +173,13 @@ func _light_room(back: Node3D, front: Node3D, left: Node3D, right: Node3D) -> vo
 	daylight.omni_range = 3.2
 	add_child(daylight)
 	# انعكاس حقيقي للغرفة على البلاط اللامع
+	_probe(0.0, h)
+
+
+func _probe(base: float, h: float) -> void:
 	var probe := ReflectionProbe.new()
-	probe.position = Vector3(w / 2, h / 2, d / 2)
-	probe.size = Vector3(w + 0.4, h + 0.4, d + 0.4)
+	probe.position = Vector3(level.room.x / 2, base + h / 2, level.room.y / 2)
+	probe.size = Vector3(level.room.x + 0.4, h + 0.2, level.room.y + 0.4)
 	probe.box_projection = true
 	probe.interior = true
 	probe.ambient_mode = ReflectionProbe.AMBIENT_DISABLED

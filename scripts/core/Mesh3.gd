@@ -122,6 +122,30 @@ static func light(parent: Node3D, pos: Vector3, energy := 1.0, reach := 2.2) -> 
 	parent.add_child(node)
 
 
+## مجسم من ملف GLB (أول شبكة فيه) لتكراره بـ MultiMesh
+static func model_mesh(id: String) -> Mesh:
+	var scene: Node = (load("res://assets/models/%s.glb" % id) as PackedScene).instantiate()
+	var found: Array = scene.find_children("*", "MeshInstance3D", true, false)
+	var mesh: Mesh = found[0].mesh
+	scene.free()
+	return mesh
+
+
+## عناصر متكررة بأمر رسم واحد
+static func multi(parent: Node3D, mesh: Mesh, transforms: Array, material: Material = null) -> MultiMeshInstance3D:
+	var multimesh := MultiMesh.new()
+	multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	multimesh.mesh = mesh
+	multimesh.instance_count = transforms.size()
+	for i in transforms.size():
+		multimesh.set_instance_transform(i, transforms[i])
+	var node := MultiMeshInstance3D.new()
+	node.multimesh = multimesh
+	node.material_override = material
+	parent.add_child(node)
+	return node
+
+
 ## ظل ناعم تحت القطعة (بديل خفيف لـ SSAO على الهاتف)
 static func contact_shadow(parent: Node3D, size: Vector2) -> void:
 	if _shadow == null:

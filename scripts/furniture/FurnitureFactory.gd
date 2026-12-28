@@ -3,7 +3,9 @@ class_name FurnitureFactory
 
 const IDS := ["bed", "nightstand", "desk", "chair", "monitor", "keyboard", "pc", "rug", "wardrobe",
 	"lamp", "plant", "shelf", "sofa", "coffee_table", "tv_unit", "tv", "armchair",
-	"shelf_decor", "pegboard", "wall_art", "desk_lamp", "laptop", "pot_small", "pencil_cup", "books", "hanging_plant"]
+	"shelf_decor", "pegboard", "wall_art", "desk_lamp", "laptop", "pot_small", "pencil_cup", "books", "hanging_plant",
+	"table_lamp", "double_bed", "curtain", "rug_big", "tv_float", "island", "counter", "fridge", "bar_stool",
+	"pendant", "fruit_bowl", "gdesk", "gdesk_side", "speaker", "gchair", "led_panel", "collect_shelf"]
 
 
 static func data(id: String) -> FurnitureData:

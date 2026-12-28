@@ -24,14 +24,25 @@ godot --headless --script res://tools/make_resources.gd   # يعيد توليد 
 ```
 الهيكل والخطة في [docs/PLAN.md](docs/PLAN.md)، وإضافة المجسمات في [assets/models](assets/models/README.md).
 
+## المراحل
+
+11 مرحلة بالترتيب من الأسهل للأصعب؛ كل مرحلة تُفتح باجتياز التي قبلها (50% فأعلى).
+المبني حالياً: 1 المكتب، 2 غرفة النوم، 3 المعيشة، 4 المطبخ، 5 القيمنق، 6 اللوفت.
+المراحل 7-11 في الدفعة التالية وتظهر في القائمة «قريباً».
+تعريف المراحل في `tools/make_resources.gd` وترتيبها في `scripts/core/Game.gd`.
+
 ## المجسمات
 
-مجسمات غرفة المكتب (`assets/models/*.glb`) مولَّدة بسكربت Blender:
+كل الأثاث (`assets/models/*.glb`) مولَّد بسكربتي Blender:
 
 ```
 pip install bpy numpy pillow
-python tools/blender/build_models.py          # كل المجسمات
-python tools/blender/build_models.py bed desk # مجسمات محددة
+python tools/blender/build_models.py   # غرفة المكتب
+python tools/blender/build_sets.py     # المراحل 2-6
 ```
 
-قطع غرفة اللوفت (الكنب والتلفاز وغيرها) ما زالت مجسمات مبسطة.
+## حدود معروفة
+
+- الضباب الحجمي (Volumetric Fog) لا يدعمه مُصيِّر الهاتف (Mobile)، فلم يُضف.
+- سماء PhysicalSky مؤجلة إلى المراحل ذات التراس الخارجي.
+- فواصل البلاط خامة (Texture) وليست قطعاً منفصلة؛ MultiMesh مستخدم لدرجات السلم والألواح الخشبية.

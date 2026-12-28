@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_35isd"]
+
+[resource]
+script = ExtResource("1_35isd")
+id = "double_bed"
+display_name = "سرير مزدوج"
+size = Vector3(1.8, 1.1, 2.15)
+mount = "floor"
+mount_height = 0.0
+surface_height = 0.0
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -1.075)
+led_points = PackedVector3Array()
+model_path = "res://assets/models/double_bed.glb"

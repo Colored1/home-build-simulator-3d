@@ -6,7 +6,7 @@ extends Resource
 @export var display_name := ""
 ## العرض (x) والارتفاع (y) والعمق (z) بالمتر. وجه القطعة باتجاه +z
 @export var size := Vector3.ONE
-## floor أو rug أو surface (فوق طاولة) أو wall (معلّقة)
+## floor أو rug أو surface (فوق طاولة) أو wall (على الجدار) أو ceiling (من السقف)
 @export var mount := "floor"
 ## ارتفاع التعليق للقطع المعلّقة
 @export var mount_height := 0.0

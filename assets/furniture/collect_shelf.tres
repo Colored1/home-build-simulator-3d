@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FurnitureData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/furniture/FurnitureData.gd" id="1_a1vci"]
+
+[resource]
+script = ExtResource("1_a1vci")
+id = "collect_shelf"
+display_name = "رف مقتنيات"
+size = Vector3(1.2, 0.37, 0.22)
+mount = "wall"
+mount_height = 1.6
+surface_height = 0.0
+symmetry = 360.0
+snap_points = PackedVector3Array(0, 0, -0.11)
+led_points = PackedVector3Array(0, 0.2, 0.2)
+model_path = "res://assets/models/collect_shelf.glb"

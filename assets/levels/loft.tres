@@ -14,6 +14,10 @@ floor_material = "wood_floor"
 style = "dark"
 window_sill = 0.95
 window_top = 2.15
+curtains = true
+wall_sockets = true
+warm = false
+slats = Rect2(0, 0, 0, 0)
 cam_yaw = 0.6
 cam_pitch = 0.85
 cam_distance = 0.0
@@ -28,6 +32,126 @@ sockets = PackedVector2Array(3.9, 0.05)
 clear_zones = Array[Rect2]([Rect2(4.8, 5.4, 1.1, 1.1)])
 start = Array[Dictionary]([{
 "anchor": "",
+"id": "desk",
+"level": 0,
+"rot": 90.0,
+"x": 3.2,
+"z": 4.0
+}, {
+"anchor": "",
+"id": "chair",
+"level": 0,
+"rot": 0.0,
+"x": 2.0,
+"z": 5.6
+}, {
+"anchor": "",
+"id": "monitor",
+"level": 0,
+"rot": 0.0,
+"x": 2.0,
+"z": 4.4
+}, {
+"anchor": "",
+"id": "keyboard",
+"level": 0,
+"rot": 90.0,
+"x": 4.5,
+"z": 4.0
+}, {
+"anchor": "",
+"id": "pc",
+"level": 0,
+"rot": 0.0,
+"x": 5.6,
+"z": 2.2
+}, {
+"anchor": "",
+"id": "wardrobe",
+"level": 0,
+"rot": 0.0,
+"x": 2.2,
+"z": 0.35
+}, {
+"anchor": "",
+"id": "rug",
+"level": 0,
+"rot": 90.0,
+"x": 3.6,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "sofa",
+"level": 0,
+"rot": 270.0,
+"x": 4.8,
+"z": 1.2
+}, {
+"anchor": "",
+"id": "coffee_table",
+"level": 0,
+"rot": 90.0,
+"x": 2.4,
+"z": 3.2
+}, {
+"anchor": "",
+"id": "tv_unit",
+"level": 0,
+"rot": 270.0,
+"x": 5.75,
+"z": 4.2
+}, {
+"anchor": "",
+"id": "tv",
+"level": 0,
+"rot": 0.0,
+"x": 3.8,
+"z": 2.9
+}, {
+"anchor": "",
+"id": "plant",
+"level": 0,
+"rot": 0.0,
+"x": 1.6,
+"z": 4.8
+}, {
+"anchor": "",
+"id": "armchair",
+"level": 0,
+"rot": 180.0,
+"x": 4.0,
+"z": 5.9
+}, {
+"anchor": "",
+"id": "bed",
+"level": 1,
+"rot": 90.0,
+"x": 1.2,
+"z": 1.3
+}, {
+"anchor": "",
+"id": "nightstand",
+"level": 1,
+"rot": 0.0,
+"x": 3.0,
+"z": 2.2
+}, {
+"anchor": "",
+"id": "lamp",
+"level": 1,
+"rot": 0.0,
+"x": 4.0,
+"z": 2.0
+}, {
+"anchor": "",
+"id": "shelf",
+"level": 1,
+"rot": 0.0,
+"x": 4.3,
+"z": 0.125
+}])
+targets = Array[Dictionary]([{
+"anchor": "wall",
 "id": "desk",
 "level": 0,
 "rot": 0.0,
@@ -55,14 +179,14 @@ start = Array[Dictionary]([{
 "x": 3.2,
 "z": 0.55
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "pc",
 "level": 0,
 "rot": 0.0,
-"x": 4.2,
+"x": 4.25,
 "z": 0.3
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "wardrobe",
 "level": 0,
 "rot": 270.0,
@@ -90,7 +214,7 @@ start = Array[Dictionary]([{
 "x": 3.6,
 "z": 5.2
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "tv_unit",
 "level": 0,
 "rot": 180.0,
@@ -104,7 +228,7 @@ start = Array[Dictionary]([{
 "x": 3.6,
 "z": 6.3
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "plant",
 "level": 0,
 "rot": 0.0,
@@ -118,32 +242,31 @@ start = Array[Dictionary]([{
 "x": 5.45,
 "z": 4.6
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "bed",
 "level": 1,
 "rot": 0.0,
 "x": 3.6,
 "z": 1.075
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "nightstand",
 "level": 1,
 "rot": 0.0,
-"x": 2.5,
+"x": 2.75,
 "z": 0.225
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "lamp",
 "level": 1,
 "rot": 0.0,
 "x": 5.6,
 "z": 0.3
 }, {
-"anchor": "",
+"anchor": "wall",
 "id": "shelf",
 "level": 1,
 "rot": 0.0,
 "x": 1.2,
 "z": 0.125
 }])
-targets = Array[Dictionary]([])

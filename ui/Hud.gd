@@ -48,7 +48,6 @@ func setup(title: String, scored: bool, loft: bool) -> void:
 	if loft:
 		stair_button = _emit_button(bottom, "نوع الدرج", "stairs", 200)
 		floor_button = _emit_button(bottom, "", "floor", 140)
-		free_buttons.append(stair_button)
 	if scored:
 		level_buttons = [_emit_button(bottom, "تلميح", "hint"), _emit_button(bottom, "تقييم", "score"),
 			_emit_button(bottom, "إعادة المرحلة", "restart", 150)]
@@ -88,9 +87,13 @@ func blockers() -> Array[Control]:
 
 func show_catalog(ids: Array) -> void:
 	var box := _open_popup()
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(800, 420)
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	box.add_child(scroll)
 	var grid := GridContainer.new()
 	grid.columns = 5
-	box.add_child(grid)
+	scroll.add_child(grid)
 	for id in ids:
 		UiKit.button(grid, FurnitureFactory.data(id).display_name, func() -> void:
 			close_popup()
@@ -98,7 +101,7 @@ func show_catalog(ids: Array) -> void:
 	UiKit.button(box, "رجوع", close_popup)
 
 
-func show_result(percent: int, count: int) -> void:
+func show_result(percent: int, count: int, has_next := false) -> void:
 	var box := _open_popup()
 	UiKit.label(box, "أحسنت! اجتزت المرحلة" if count > 0 else "لم تصل إلى 50% بعد", 30)
 	UiKit.label(box, tr("الترتيب: %d%%") % percent, 26)
@@ -108,6 +111,8 @@ func show_result(percent: int, count: int) -> void:
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(buttons)
+	if has_next:
+		UiKit.button(buttons, "المرحلة التالية", func() -> void: action.emit("next", null), 180)
 	UiKit.button(buttons, "متابعة التعديل", close_popup, 170)
 	UiKit.button(buttons, "القائمة", func() -> void: action.emit("menu", null))
 

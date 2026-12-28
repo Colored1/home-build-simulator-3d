@@ -88,26 +88,30 @@ func show_page(page: String) -> void:
 			UiKit.button(box, "معرض القوالب الحر", show_page.bind("gallery"))
 			UiKit.button(box, "الإعدادات", show_page.bind("settings"))
 		"levels":
-			UiKit.button(box, "المرحلة 1: غرفة المكتب المودرن", func() -> void: Game.open_level("level_1", false))
-			var stars := Stars.new(14)
-			stars.count = int(Game.progress.stars.get("level_1", 0))
-			box.add_child(stars)
-			_locked("المرحلة 2: لوفت بدور علوي")
-			_locked("المرحلة 3: الفيلا الحديثة")
+			for i in Game.LEVELS.size():
+				_level_row(i)
 		"gallery":
-			UiKit.button(box, "غرفة المكتب المودرن", func() -> void: Game.open_level("level_1", true))
-			UiKit.button(box, "غرفة اللوفت", func() -> void: Game.open_level("loft", true))
-			_locked("الفيلا الحديثة")
+			for level in Game.LEVELS:
+				if level[0] != "":
+					UiKit.button(box, level[1], Game.open_level.bind(level[0], true))
 		"settings":
 			SettingsPanel.build(box)
 	if page != "home":
 		UiKit.button(box, "رجوع", show_page.bind("home"))
 
 
-func _locked(text: String) -> void:
-	var b := UiKit.button(box, "", func() -> void: pass)
-	b.text = tr(text) + " — " + tr("قريباً")
-	b.disabled = true
+func _level_row(index: int) -> void:
+	var id: String = Game.LEVELS[index][0]
+	var title := "%d. %s" % [index + 1, tr(Game.LEVELS[index][1])]
+	var button := UiKit.button(box, "", Game.open_level.bind(id, false))
+	button.text = title
+	if not Game.is_unlocked(index):
+		button.disabled = true
+		button.text = title + " — " + tr("قريباً" if id == "" else "مقفلة")
+		return
+	var stars := Stars.new(10)
+	stars.count = int(Game.progress.stars.get(id, 0))
+	box.add_child(stars)
 
 
 func _notification(what: int) -> void:

@@ -43,6 +43,37 @@ func _overlaps(level) -> Array:
 	return bad
 
 
+## كل مرحلة: بداية صالحة وغير ناجحة، وحل صالح بثلاث نجوم، والقفل يعمل
+func _all_levels(game) -> void:
+	game.progress = {"last": {}, "stars": {}, "layouts": {}}
+	_check(game.is_unlocked(0) and not game.is_unlocked(1), "only level 1 open at first")
+	var index := 0
+	for entry in game.LEVELS:
+		var id: String = entry[0]
+		if id == "":
+			_check(not game.is_unlocked(index), "unbuilt level %d locked" % (index + 1))
+			index += 1
+			continue
+		var level = await _open(id, false)
+		_check(level.items.size() == level.data.targets.size(), "%s start has every piece" % id)
+		_check(_overlaps(level).is_empty(), "%s start valid %s" % [id, _overlaps(level)])
+		_check(level.result.percent < 50.0, "%s start not passing (%.0f%%)" % [id, level.result.percent])
+		level._load_items(level.data.targets)
+		level._update_score()
+		_check(_overlaps(level).is_empty(), "%s solution valid %s" % [id, _overlaps(level)])
+		_check(level.result.percent >= 99.0 and level.result.stars == 3, "%s solution 3 stars (%.1f%%)" % [id, level.result.percent])
+		for item in level.items:
+			if item.data.mount == "surface":
+				_check(item.position.y - item.level * 2.7 > 0.2, "%s %s sits on a surface" % [id, item.data.id])
+		level.hint()
+		level.finish()
+		_check(level.hud.has_popup(), "%s result popup" % id)
+		if index + 1 < 6:
+			_check(game.is_unlocked(index + 1), "%s unlocks the next level" % id)
+		await _close(level)
+		index += 1
+
+
 ## يمشي نحو سلسلة نقاط
 func _walk(player, points: Array) -> void:
 	for p in points:
@@ -174,6 +205,7 @@ func _run() -> void:
 	_check(game.progress.layouts["loft:free:v2"].stair == "storage", "stair type saved")
 	await _close(level)
 
+	await _all_levels(game)
 	print("%d failure(s)" % _failures)
 	game.progress = {"last": {}, "stars": {}, "layouts": {}}
 	game.save()
